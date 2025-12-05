@@ -1,0 +1,31 @@
+services:
+  calculator:
+    image: calculadora:v1
+    container_name: imc_calculadora
+    build:
+      context: ./client
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /api
+    ports:
+      - "80:80"
+    networks:
+      - imc-net
+  operations:
+    image: operaciones:v1
+    container_name: imc_operaciones
+    build:
+      context: ./server
+    environment:
+      SERVER_PORT: 8080
+    ports:
+      - "8081:8080"
+    networks:
+      - imc-net
+    depends_on:
+      - calculator
+      
+networks:
+  imc-net:
+    external: false
